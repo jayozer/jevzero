@@ -260,4 +260,6 @@ def attachment_labels(attachments, threshold=0.75):
             reasons.append(f"{ATTACHMENT_REASON}: needs a look ({name})")
         if predicates["payment_due"] >= 0.65:
             labels.append("JevZero/Attachments/Payment due")
+        if result["kind"] == "contract" and predicates.get("signature_requested", 0) >= 0.65:
+            reasons.append(f"{ATTACHMENT_REASON}: Signature requested ({name})")
     return list(dict.fromkeys(labels)), reasons
